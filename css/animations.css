@@ -1,0 +1,25 @@
+/* Keyframes, loader and motion preferences. Scroll-driven motion is in js/animations.js. */
+
+.loader { display: none; }
+.is-loading .loader { position: fixed; inset: 0; z-index: 500; display: grid; place-items: center; background: var(--ivory); animation: loader-out .6s 2.1s var(--ease) both; }
+.is-loading body { overflow: hidden; }
+.loader > * { grid-area: 1 / 1; }
+.loader__feather { height: 150px; width: auto; animation: feather-fall 1.15s cubic-bezier(.4, .1, .5, 1) both; }
+.loader__bird { width: min(200px, 44vw); animation: bird-in .75s .85s var(--ease) both; }
+.loader__logo { width: min(330px, 68vw); animation: logo-in .7s 1.35s var(--ease) both; }
+
+@keyframes feather-fall {
+  0% { transform: translate(60px, -46vh) rotate(70deg); opacity: 0; }
+  25% { transform: translate(-54px, -26vh) rotate(-24deg); opacity: 1; }
+  55% { transform: translate(44px, -9vh) rotate(48deg); opacity: 1; }
+  85% { transform: translate(0, 0) rotate(8deg); opacity: 1; }
+  100% { transform: rotate(0) scale(.7); opacity: 0; }
+}
+@keyframes bird-in { 0% { opacity: 0; transform: translateY(-120px) scale(.9, 1.1); } 40% { opacity: 1; transform: translateY(0) scale(1.12, .86); } 60%, 78% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-40px) scale(.9); } }
+@keyframes logo-in { from { opacity: 0; translate: 0 14px; } }
+@keyframes loader-out { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+}

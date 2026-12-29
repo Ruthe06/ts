@@ -1,0 +1,5 @@
+[
+  { "quote": "Your first client's words go here. Two or three sentences about working together read best.", "name": "Client name 1", "business": "Business name", "sample": true },
+  { "quote": "Your second client's words go here. Ask what changed for their business after the work.", "name": "Client name 2", "business": "Business name", "sample": true },
+  { "quote": "Your third client's words go here. Keep it in their own voice, exactly as they said it.", "name": "Client name 3", "business": "Business name", "sample": true }
+]

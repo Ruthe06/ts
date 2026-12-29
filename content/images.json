@@ -1,0 +1,98 @@
+{
+  "card": {
+    "width": 2400,
+    "height": 1600,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "identity-board": {
+    "width": 2000,
+    "height": 1300,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "laptop": {
+    "width": 2400,
+    "height": 1600,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "packaging": {
+    "width": 2400,
+    "height": 1453,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "poster-crew": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "poster-flight": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "poster-nest": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "poster-wire": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "pouch": {
+    "width": 2400,
+    "height": 1600,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "social-phone": {
+    "width": 1400,
+    "height": 1050,
+    "widths": [
+      800,
+      1400
+    ]
+  },
+  "stationery": {
+    "width": 2400,
+    "height": 1600,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "storyboard": {
+    "width": 2000,
+    "height": 1300,
+    "widths": [
+      800,
+      1600
+    ]
+  }
+}

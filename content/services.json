@@ -1,0 +1,236 @@
+[
+  {
+    "slug": "branding",
+    "category": "branding",
+    "title": "Brand Identity",
+    "short": "A name, a mark and a system people recognise.",
+    "intro": "Your identity is the first thing people meet and the last thing they remember. We build the logo, the visual system around it and the thinking underneath, so every piece of your business looks like it belongs together.",
+    "capabilities": [
+      [
+        "Logo Design",
+        "A distinctive mark, drawn to work from a favicon to a shopfront."
+      ],
+      [
+        "Brand Guidelines",
+        "Clear rules for colour, type, spacing and tone that anyone can follow."
+      ],
+      [
+        "Visual Identity",
+        "The full kit: palette, typefaces, imagery, patterns and layouts."
+      ],
+      [
+        "Brand Strategy",
+        "Who you are for, what you stand for and how you should sound."
+      ]
+    ],
+    "benefits": [
+      [
+        "Recognition",
+        "One consistent look, wherever customers find you."
+      ],
+      [
+        "Clarity",
+        "A shared answer to what your business is about."
+      ],
+      [
+        "Confidence",
+        "Files and rules ready for every printer, developer and new hire."
+      ]
+    ]
+  },
+  {
+    "slug": "creative-design",
+    "category": "graphic-design",
+    "title": "Creative Design",
+    "short": "Print, packaging and campaigns with a point of view.",
+    "intro": "Good design earns a second look. We design the things people hold, open, read and share, with the same care for the small label as for the large poster.",
+    "capabilities": [
+      [
+        "Graphic Design",
+        "Posters, brochures, presentations and everyday brand material."
+      ],
+      [
+        "Marketing Creatives",
+        "Campaign artwork sized and adapted for each channel."
+      ],
+      [
+        "Packaging Design",
+        "Boxes, pouches, labels and wraps that stand out on a shelf."
+      ],
+      [
+        "Print Design",
+        "Press-ready artwork with the right stock, finish and colour."
+      ]
+    ],
+    "benefits": [
+      [
+        "Consistency",
+        "Every piece follows the same visual system."
+      ],
+      [
+        "Attention",
+        "Layouts built around one clear message."
+      ],
+      [
+        "Fewer surprises",
+        "Artwork prepared properly for print the first time."
+      ]
+    ]
+  },
+  {
+    "slug": "web-development",
+    "category": "websites",
+    "title": "Website Development",
+    "short": "Fast, clear websites that feel like your brand.",
+    "intro": "Your website is where interest turns into a conversation. We plan, design and build sites that load quickly, read clearly and make the next step obvious.",
+    "capabilities": [
+      [
+        "Business Websites",
+        "Complete company sites that are easy to update and extend."
+      ],
+      [
+        "Landing Pages",
+        "Focused single pages for a campaign, launch or offer."
+      ],
+      [
+        "E-commerce Websites",
+        "Online shops with simple browsing and checkout."
+      ],
+      [
+        "UI/UX Design",
+        "Journeys, wireframes and interfaces tested on real screens."
+      ]
+    ],
+    "benefits": [
+      [
+        "Works everywhere",
+        "Designed for phones first, then scaled up."
+      ],
+      [
+        "Findable",
+        "Clean structure and search essentials from day one."
+      ],
+      [
+        "Yours to run",
+        "Content kept separate so changes stay simple."
+      ]
+    ]
+  },
+  {
+    "slug": "digital-marketing",
+    "category": "digital-marketing",
+    "title": "Digital Marketing",
+    "short": "Put the brand in front of the right people.",
+    "intro": "A strong brand still needs to be seen. We plan and run campaigns that reach the people you want, in the places they already spend time, and we report on them in plain language.",
+    "capabilities": [
+      [
+        "Social Media Marketing",
+        "Planning, posting and community care across your channels."
+      ],
+      [
+        "Meta Advertising",
+        "Facebook and Instagram campaigns, from audience to artwork."
+      ],
+      [
+        "Lead Generation",
+        "Ads, forms and follow-ups that bring in real enquiries."
+      ],
+      [
+        "Digital Campaigns",
+        "Joined-up launches across social, search and web."
+      ]
+    ],
+    "benefits": [
+      [
+        "Focus",
+        "Budget goes to the audiences that matter to you."
+      ],
+      [
+        "Visibility",
+        "A steady presence in place of occasional bursts."
+      ],
+      [
+        "Plain reporting",
+        "You always know what ran and what it did."
+      ]
+    ]
+  },
+  {
+    "slug": "content-creation",
+    "category": "content-video",
+    "title": "Content Creation",
+    "short": "Words and pictures worth stopping for.",
+    "intro": "People follow brands that have something to say. We find your stories, plan them and turn them into photographs, posts and ideas you'd be happy to put your name to.",
+    "capabilities": [
+      [
+        "Social Media Content",
+        "Posts, carousels and stories designed as a set."
+      ],
+      [
+        "Creative Concepts",
+        "Original ideas for launches, seasons and series."
+      ],
+      [
+        "Photography",
+        "Product, people and place, shot in your brand's style."
+      ],
+      [
+        "Content Strategy",
+        "What to say, where to say it and how often."
+      ]
+    ],
+    "benefits": [
+      [
+        "A clear plan",
+        "No more wondering what to post this week."
+      ],
+      [
+        "One voice",
+        "Words and images that sound and look like you."
+      ],
+      [
+        "Reusable work",
+        "Content made once and adapted for many places."
+      ]
+    ]
+  },
+  {
+    "slug": "video-production",
+    "category": "content-video",
+    "title": "Video Production",
+    "short": "Moving pictures that carry the brand further.",
+    "intro": "Video shows what words can only describe. We take it from first idea to final cut, whether that is a ten-second reel or a film about why your business exists.",
+    "capabilities": [
+      [
+        "Promotional Videos",
+        "Products, places and offers, shown at their best."
+      ],
+      [
+        "Reels",
+        "Short vertical films made for the way people scroll."
+      ],
+      [
+        "Video Editing",
+        "Cutting, colour, sound and captions for your footage."
+      ],
+      [
+        "Brand Videos",
+        "The story behind the business, told with feeling."
+      ]
+    ],
+    "benefits": [
+      [
+        "Emotion",
+        "Movement and sound build a connection quickly."
+      ],
+      [
+        "Range",
+        "One shoot planned to supply many formats."
+      ],
+      [
+        "Finish",
+        "Graded, captioned and exported for each platform."
+      ]
+    ]
+  }
+]

@@ -1,0 +1,249 @@
+[
+  {
+    "slug": "town-sparrow-identity",
+    "title": "Town Sparrow Identity",
+    "type": "Studio project",
+    "client": "Town Sparrow",
+    "industry": "Branding and design",
+    "categories": [
+      "branding"
+    ],
+    "services": [
+      "Brand Identity"
+    ],
+    "cover": "identity-board",
+    "alt": "Identity board with the Town Sparrow logo, colours, type and illustrated sparrows",
+    "short": "Our own mark, palette, type and a whole cast of sparrows.",
+    "overview": "Before designing for anyone else, a studio should be able to design for itself. This is the visual system behind Town Sparrow: one logo, three core colours, one strong typeface and a cast of illustrated sparrows.",
+    "challenge": "Bring three ideas together, the sparrow, the artist and the branding studio, without letting any one of them take over.",
+    "direction": "Keep the logo as the loudest element. Surround it with quiet ivory, use orange with confidence, and let illustrated sparrows do the talking.",
+    "process": [
+      "Set the official logo as the fixed point of the system.",
+      "Drew the palette from the mark itself: charcoal, sparrow orange and warm ivory.",
+      "Drew the sparrow as a character, then gave each service its own bird.",
+      "Tested the system on a card, on screen and in motion."
+    ],
+    "solution": "A compact kit that works at any size. The same few parts produce a business card, a pouch, a website and a film, and all of them look related.",
+    "deliverables": [
+      "Colour palette",
+      "Typography system",
+      "Sparrow characters",
+      "Business card design"
+    ],
+    "gallery": [
+      [
+        "card",
+        "Business card with the Town Sparrow logo on a wooden tray"
+      ],
+      [
+        "poster-crew",
+        "Pattern of illustrated sparrows, each with its own accessory"
+      ]
+    ]
+  },
+  {
+    "slug": "studio-stationery",
+    "title": "Studio Stationery",
+    "type": "Studio concept",
+    "client": "Town Sparrow",
+    "industry": "Branding and design",
+    "categories": [
+      "graphic-design",
+      "branding"
+    ],
+    "services": [
+      "Creative Design",
+      "Brand Identity"
+    ],
+    "cover": "stationery",
+    "alt": "Town Sparrow card with an envelope and pencil in window light",
+    "short": "A card and letterhead concept built around the rising arc in our logo.",
+    "overview": "A stationery concept for our own studio, exploring how far one detail of the logo can go.",
+    "challenge": "Make plain stationery feel unmistakably ours without crowding the page or altering the logo.",
+    "direction": "Take the orange arc above the wordmark, enlarge it and let it rise from the bottom edge like a sun.",
+    "process": [
+      "Kept the logo in its original form, top left.",
+      "Tested the arc at several sizes and positions.",
+      "Left the centre of the sheet empty for writing."
+    ],
+    "solution": "One oversized arc, one line of type and a lot of white space.",
+    "deliverables": [
+      "Correspondence card concept",
+      "Letterhead layout"
+    ],
+    "gallery": [
+      [
+        "card",
+        "Business card with the Town Sparrow logo"
+      ],
+      [
+        "poster-wire",
+        "Poster of four sparrows on two wires above an orange sun"
+      ]
+    ]
+  },
+  {
+    "slug": "town-sparrow-website",
+    "title": "Town Sparrow Website",
+    "type": "Studio project",
+    "client": "Town Sparrow",
+    "industry": "Branding and design",
+    "categories": [
+      "websites"
+    ],
+    "services": [
+      "Website Development",
+      "Creative Design"
+    ],
+    "cover": "laptop",
+    "alt": "Town Sparrow home page on a laptop screen",
+    "short": "The site you are on now, told by a small flock of sparrows.",
+    "overview": "A website that explains what we do by showing it. The home page follows a sparrow from nest to open sky, and each stage introduces a part of the studio.",
+    "challenge": "Create something cinematic that still loads quickly, reads clearly and works on a small phone.",
+    "direction": "Flat colour, big type and one recurring bird. Movement tells the story, and it steps aside for anyone who prefers less motion.",
+    "process": [
+      "Mapped the story: nest, feathers, wings, flight, sky.",
+      "Designed the character first, then built each page around it.",
+      "Built with plain HTML, CSS and JavaScript.",
+      "Checked layouts from small phones to wide desktops."
+    ],
+    "solution": "A static site with no framework, content kept in simple files and sparrows that land on the headlines.",
+    "deliverables": [
+      "Website design",
+      "Front-end development",
+      "Animated sparrow characters",
+      "Editable content files"
+    ],
+    "gallery": [
+      [
+        "poster-flight",
+        "Illustrated sparrow in flight, used across the site"
+      ],
+      [
+        "storyboard",
+        "Four storyboard frames: nest, feathers, flight and sky"
+      ]
+    ]
+  },
+  {
+    "slug": "takeaway-packaging",
+    "title": "Takeaway Packaging",
+    "type": "Studio concept",
+    "client": "Town Sparrow",
+    "industry": "Packaging",
+    "categories": [
+      "graphic-design"
+    ],
+    "services": [
+      "Creative Design"
+    ],
+    "cover": "packaging",
+    "alt": "Paper cup, tub, kraft box and napkin printed with the Town Sparrow logo",
+    "short": "Cups, tubs and pouches: a concept for the brand you can hold.",
+    "overview": "A self-initiated packaging concept that puts the Town Sparrow mark on everyday objects.",
+    "challenge": "Keep a detailed logo clear on curved, folded and textured surfaces.",
+    "direction": "Natural kraft and off-white paper, a single dark print and one band of orange.",
+    "process": [
+      "Chose surfaces with different textures and shapes.",
+      "Sized the logo separately for each item.",
+      "Added the orange band only where the shape could carry it."
+    ],
+    "solution": "A small family of pieces that share a material, a mark and a single accent.",
+    "deliverables": [
+      "Cup and tub concept",
+      "Napkin concept",
+      "Pouch concept"
+    ],
+    "gallery": [
+      [
+        "pouch",
+        "Kraft pouch with the Town Sparrow logo and orange band"
+      ],
+      [
+        "poster-crew",
+        "Sparrow pattern for wraps and sleeves"
+      ]
+    ]
+  },
+  {
+    "slug": "social-story",
+    "title": "Small Beginnings Story",
+    "type": "Studio concept",
+    "client": "Town Sparrow",
+    "industry": "Branding and design",
+    "categories": [
+      "digital-marketing",
+      "content-video"
+    ],
+    "services": [
+      "Digital Marketing",
+      "Content Creation"
+    ],
+    "cover": "social-phone",
+    "alt": "Phone showing a vertical Town Sparrow story with a flying sparrow",
+    "short": "A vertical story concept that splits our tagline around a bird in flight.",
+    "overview": "A concept for introducing Town Sparrow on social media in a single vertical frame.",
+    "challenge": "Say who we are in the second or two before someone taps past.",
+    "direction": "Let the tagline do the work. Small Beginnings at the top, Extraordinary Wings at the bottom and the sparrow between them.",
+    "process": [
+      "Reduced the message to the tagline alone.",
+      "Placed the bird on the diagonal to lead the eye down.",
+      "Kept the logo on a clear ivory panel."
+    ],
+    "solution": "One image, five words and a logo, readable at arm's length.",
+    "deliverables": [
+      "Vertical story design",
+      "Layout for reuse across formats"
+    ],
+    "gallery": [
+      [
+        "poster-flight",
+        "Sparrow artwork used in the story"
+      ],
+      [
+        "poster-crew",
+        "Sparrow pattern for supporting posts"
+      ]
+    ]
+  },
+  {
+    "slug": "nest-to-sky-film",
+    "title": "Nest to Sky",
+    "type": "Studio concept",
+    "client": "Town Sparrow",
+    "industry": "Branding and design",
+    "categories": [
+      "content-video"
+    ],
+    "services": [
+      "Video Production",
+      "Content Creation"
+    ],
+    "cover": "storyboard",
+    "alt": "Storyboard frames showing a nest, a feather, a sparrow in flight and birds at sunrise",
+    "short": "A four-frame storyboard for a film about how brands grow.",
+    "overview": "A storyboard concept for a short brand film following the same path as this website.",
+    "challenge": "Tell the whole Town Sparrow story without a voice-over.",
+    "direction": "Four scenes, each wider and brighter than the last: nest, feathers, flight, sky.",
+    "process": [
+      "Wrote the story as four single words.",
+      "Chose one image for each.",
+      "Moved the light from grey morning to golden evening."
+    ],
+    "solution": "A storyboard that sets the pace, framing and colour for a film.",
+    "deliverables": [
+      "Storyboard",
+      "Colour direction"
+    ],
+    "gallery": [
+      [
+        "poster-nest",
+        "A baby sparrow in its nest"
+      ],
+      [
+        "poster-wire",
+        "Sparrows on a wire at sunrise"
+      ]
+    ]
+  }
+]

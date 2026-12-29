@@ -1,0 +1,57 @@
+[
+  {
+    "title": "Discover",
+    "short": "Understand the business and audience.",
+    "long": "We start by listening. What you do, who you do it for, what has worked and what hasn't. Nothing is designed until we can explain your business back to you clearly.",
+    "output": [
+      "Discovery conversation",
+      "Audience and market notes",
+      "Written project brief"
+    ],
+    "prop": "glasses"
+  },
+  {
+    "title": "Define",
+    "short": "Establish strategy and creative direction.",
+    "long": "We decide what the brand should stand for and how it should feel. You see the direction in words, references and colour, and agree it before design begins.",
+    "output": [
+      "Brand positioning",
+      "Creative direction",
+      "Scope and timeline"
+    ],
+    "prop": "pencil"
+  },
+  {
+    "title": "Design",
+    "short": "Create meaningful brand experiences.",
+    "long": "Ideas become marks, layouts, type and images. We show work in context, on the card, the screen or the pack, so you judge it the way your customers will.",
+    "output": [
+      "Design concepts",
+      "Refinement rounds",
+      "Approved visual system"
+    ],
+    "prop": "beret"
+  },
+  {
+    "title": "Develop",
+    "short": "Bring the creative direction to life.",
+    "long": "The approved design is built out: pages coded, artwork prepared, films edited, templates made. Everything is checked before it reaches you.",
+    "output": [
+      "Production-ready files",
+      "Website or campaign build",
+      "Quality checks"
+    ],
+    "prop": "headphones"
+  },
+  {
+    "title": "Grow",
+    "short": "Help brands build recognition.",
+    "long": "A brand gets stronger by being seen, consistently. We help you launch, keep the work on-brand and plan what comes next.",
+    "output": [
+      "Launch support",
+      "Brand guidelines",
+      "Ongoing content and campaigns"
+    ],
+    "prop": "crown"
+  }
+]

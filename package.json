@@ -1,0 +1,13 @@
+{
+  "name": "town-sparrow-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Town Sparrow - Branding Co. Static site: HTML, CSS and vanilla JavaScript.",
+  "scripts": {
+    "pages": "node tools/build.mjs",
+    "dist": "node tools/build.mjs --dist",
+    "images": "node tools/images.mjs"
+  },
+  "devDependencies": { "esbuild": "^0.25.0", "sharp": "^0.34.0" }
+}
