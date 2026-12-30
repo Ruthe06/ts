@@ -1,11 +1,13 @@
 // One function per page. Text that changes often lives in content/*.json; page copy lives here.
-import { site, services, projects, process_ as steps, heroItems, clients, testimonials, team, journey, esc, each, picture, button, textLink, page, dawn, skyCta, gallery, breadcrumb, contactLinks, reachUs } from './lib.mjs';
-import { bird, growth, plan, panel, plume, tool, street, crew, nestScene, town, poles } from './art.mjs';
+import { images, site, services, projects, process_ as steps, heroItems, clients, testimonials, team, packages, packs, journey, esc, each, picture, button, textLink, page, dawn, skyCta, gallery, breadcrumb, contactLinks, reachUs } from './lib.mjs';
+import { bird, growth, plan, parcel, panel, plume, tool, street, crew, nestScene, town, poles } from './art.mjs';
 
 const tones = ['beige', 'orange', 'ink', 'beige', 'orange', 'ink'];
 const servicePanel = (s, cls = '') => `<div class="panel panel--bird panel--${tones[services.indexOf(s)]} ${cls}">${bird(crew[s.slug])}</div>`;
 /* the moving wall of pictures on the portfolio page */
 const wall = [['poster-flight', 'packaging', 'storyboard', 'card'], ['laptop', 'poster-wire', 'pouch', 'identity-board'], ['stationery', 'poster-crew', 'social-phone', 'poster-nest']];
+/* pictures of newly added projects take the places one by one */
+[...new Set(projects.map((p) => p.cover))].filter((n) => images[n] && !wall.flat().includes(n)).slice(-12).forEach((n, i) => { wall[i % 3][Math.floor(i / 3)] = n; });
 
 const processScene = (tag) => `<section class="process" id="flight" data-process data-hint="This is how we work.|One scroll, one step.|Follow me across town!">
   <div class="process__pin">
@@ -33,19 +35,18 @@ export const home = () => page({
   title: 'Town Sparrow Branding Co. | Small Beginnings. Extraordinary Wings.', description: site.description,
   schema: [{ '@type': 'WebSite', name: 'Town Sparrow Branding Co.' }],
   body: (r) => `
-<section class="hero" data-hint="Hi, welcome!|I'm the town sparrow.|Scroll, I'll show you around." data-hero data-flock="6" data-flock-small="3" data-size="42">
+<section class="hero" data-hint="Hi, welcome!|I'm the town sparrow.|Come, see our work first." data-hero>
   <div class="hero__stage"><div class="hero__clip" aria-hidden="true"><div class="hero__sun"></div></div>
   <div class="wrap hero__content">
     <h1 class="hero__title"><span class="hero__small"><span class="line">Small Beginnings.</span></span> <span class="hero__big"><span class="line">Extraordinary Wings.</span></span></h1>
     <div class="hero__text">
       <p class="lead">We build meaningful brands, create powerful experiences and help businesses grow beyond boundaries.</p>
-      <div class="actions">${button('portfolio.html', 'Explore Our Portfolio', 'btn--orange')}${button('about.html', 'Our Story', 'btn--ghost')}</div>
+      <div class="actions">${button('#wings', 'See Our Work', 'btn--orange')}${button('#packages', 'See Packages', 'btn--ghost')}</div>
     </div>
   </div>
-  <svg class="hero__wires" data-wire="0 .92" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="#f7f5f0" aria-hidden="true"><path d="M0 0Q50 184 100 0" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
-  <div class="ring" data-ring role="group" aria-label="Selected work">
-    <ul class="ring__stage" data-ring-stage>
-${each(heroItems, (h) => `      <li class="ring__card" data-title="${esc(h.title)}" data-text="${esc(h.text)}"><a href="${h.link}" draggable="false">${h.video ? `<video src="${h.video}" muted loop playsinline preload="none" aria-hidden="true"></video>` : ''}${picture(r, h.image, '', { sizes: '(min-width:768px) 380px, 60vw', position: h.position, eager: true })}<span class="ring__label">${h.title}<span>${h.text}</span></span></a></li>`)}
+  <div class="parade" data-parade role="group" aria-label="Selected work">
+    <ul>
+${each(heroItems, (h) => `      <li class="carrier"><div class="carrier__bob"><div class="carrier__load"><a href="${h.link}" draggable="false"><span class="carrier__pic">${h.video ? `<video src="${h.video}" muted loop playsinline preload="none" aria-hidden="true"></video>` : ''}${picture(r, h.image, '', { sizes: '280px', position: h.position, eager: true })}</span><span class="carrier__name">${h.title}<span class="sr-only">: ${h.text}</span></span></a></div></div></li>`)}
     </ul>
   </div>
   </div>
@@ -59,32 +60,29 @@ ${each([0, 1], (copy) => `      <ul${copy ? ' aria-hidden="true"' : ''}>${[0, 1,
   </div>
 </section>
 
-<section class="hatch section" id="nest" data-hint="This is the nest.|Every brand begins small, like this egg.|Look, it's hatching!">
-  <div class="wrap hatch__grid">
-    <div class="hatch__text">
-      <span class="label">Beginnings</span>
-      <h2 class="display" data-lines>Every Great Brand Starts Somewhere.</h2>
-      <p class="lead">Just like a sparrow builds its nest with care, we build brands with creativity, purpose and a strong foundation.</p>
-    </div>
-    <div class="hatch__art">${nestScene()}</div>
-  </div>
-</section>
-
-<section class="draw" data-draw data-hint="This is where ideas become drawings.|Keep scrolling, I'll draw with you.">
-  <div class="draw__pin">
-  <svg class="draw__art" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"></svg>
-  <div class="wrap draw__text">
-    <h2 class="display display--xl">Creativity Has No Boundaries.</h2>
-    <p class="lead">Every great brand begins with an idea. We turn imagination into meaningful visual experiences.</p>
-  </div>
-  </div>
-</section>
-
-<section class="crew section" id="feathers" data-crew data-hint="These are our six services.|Pick one and meet its sparrow.">
+<section class="work section" id="wings" data-hint="This is our work.|Our projects are waiting in these cards.">
   <div class="wrap">
     <div class="section-head">
-      <div><span class="label">Services</span><h2 class="display" data-lines>We Are the Sparrows.</h2></div>
-      <p class="lead">Everything your brand needs to take flight. Pick a service and meet its sparrow.</p>
+      <div><span class="label">Our Work</span><h2 class="display" data-lines>Creativity That Takes Shape.</h2></div>
+    </div>
+    <div class="deck" data-deck data-hint="I'll open our projects for you.|Here is one of our works!">
+      <div class="deck__say"><h3>Every card is one of our projects.</h3><p>The sparrow opens them for you, one by one. Or choose a card yourself.</p>
+        <div class="actions"><button class="btn" type="button" data-deck-next hidden>Show the next one</button>${button('portfolio.html', 'See All Projects', 'btn--ghost')}</div></div>
+      <div class="deck__stage">
+        <ul class="deck__cards">
+${each(projects, (p, i) => `          <li class="deck__card"><div class="deck__turn"><div class="deck__face">${picture(r, p.cover, p.alt, { sizes: '440px' })}<span class="deck__tag">Now showing ${i + 1} of ${projects.length}</span><div class="deck__text">${p.logo ? `<img class="deck__logo" src="${p.logo}" alt="${esc(p.client)}">` : ''}<h3>${p.title}</h3><p>${p.type}. ${p.short}</p>${textLink(`projects/${p.slug}.html`, 'View Case Study', p.title)}</div></div><button class="deck__back" type="button" hidden>${p.logo ? `<img class="deck__mark" src="${p.logo}" alt="">` : picture(r, p.cover, '', { sizes: '180px' })}<span class="deck__name"><span class="sr-only">Show </span>${p.title}</span></button></div></li>`)}
+        </ul>
+      </div>
+      <p class="sr-only" role="status" data-deck-status></p>
+    </div>
+  </div>
+</section>
+
+<section class="crew section" id="feathers" data-crew data-hint="This is who we are.|Six skills, one flock.">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="label">Who We Are</span><h2 class="display" data-lines>We Are the Sparrows.</h2></div>
+      <div><p class="lead">A branding company named after the bird that lives in every town. Six skills, one flock.</p><p style="margin-top:14px">${textLink('about.html', 'Read our story')}</p></div>
     </div>
     <div class="crew__grid">
       <div class="crew__tabs" role="tablist" aria-label="Services">
@@ -99,38 +97,6 @@ ${each(services, (s, i) => `        <div class="crew__panel panel--${tones[i]}${
   </div>
 </section>
 
-<section class="work section" id="wings" data-hint="This is our portfolio.|Open a project to see the whole story.">
-  <div class="wrap">
-    <div class="section-head">
-      <div><span class="label">Our Portfolio</span><h2 class="display" data-lines>Creativity That Takes Shape.</h2></div>
-      <p class="lead">A showcase of brands and businesses that have found their wings with us. First on the wall is our own.</p>
-    </div>
-    ${gallery(r)}
-  </div>
-</section>
-
-<section class="promise" data-hint="This is our promise.|Go on, click me. I know a trick!">
-  <div class="wrap"><p class="promise__text">${site.statement.split(' ').map((w, i) => `<span style="--i:${i}"${/^wings/.test(w) ? ' class="is-wings"' : ''}>${esc(w)}</span>`).join(' ')}</p></div>
-</section>
-
-${processScene('h2')}
-
-<section class="origin section" data-hint="This is who we are.|Small bird, big plans.">
-  <div class="wrap origin__grid">
-    <div>
-      <span class="label">About</span>
-      <h2 class="display" data-lines>Small by Origin. Limitless by Vision.</h2>
-      <p class="lead">We believe every business has the potential to become something extraordinary. Our mission is to transform ideas into meaningful brand experiences through creativity, strategy and innovation.</p>
-      ${button('about.html', 'Discover Our Story')}
-    </div>
-    <div class="origin__folds">
-      <div class="folds">
-${each(aboutPoints, ([t, d], i) => `        <details name="about"${i === 0 ? ' open' : ''}><summary>${t}</summary><p>${d}</p></details>`)}
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="quotes" id="testimonials" data-quotes data-hint="This is what our clients say.">
   <div class="quotes__pin"><div class="wrap">
     <h2 class="label">What Our Clients Say</h2>
@@ -140,7 +106,29 @@ ${each(testimonials, (t) => `      <figure class="quote"><blockquote><p>${esc(t.
     <div class="quotes__nav" hidden><button type="button" data-quote="-1"><span class="sr-only">Previous testimonial</span></button><button type="button" data-quote="1"><span class="sr-only">Next testimonial</span></button><span data-quote-count></span></div>
   </div></div>
 </section>
-${skyCta(r, { id: 'sky' })}`,
+
+<section class="section" id="packages" data-hint="These are our packages.|Pick one and I carry it to the team!">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="label">Packages</span><h2 class="display" data-lines>Pick Your Pair of Wings.</h2></div>
+      <p class="lead">Three ways to begin, from a first logo to a full launch.</p>
+    </div>
+    ${packs(r, parcel)}
+    <div class="packs__more"><p>Need something else?</p>${textLink('packages.html#build', 'Build your own package')}</div>
+  </div>
+</section>
+
+<section class="section section--flush" id="next" data-hint="This is what happens next.">
+  <div class="wrap">
+    <div class="section-head"><h2 class="display display--m" data-lines>What happens after you choose</h2></div>
+    <ol class="next3">
+      <li><h3>You choose</h3><p>Pick a package and tell us about your business. It takes a few lines.</p></li>
+      <li><h3>We talk</h3><p>We go through what you need, adjust the package and send you a proposal with the price and the timeline.</p></li>
+      <li><h3>We take off</h3><p>You say yes and we begin. Every stage ends with something you can see and use.</p></li>
+    </ol>
+  </div>
+</section>
+${skyCta(r, { id: 'sky', packs: false })}`,
 });
 
 /* ---------- About ---------- */
@@ -192,6 +180,16 @@ ${each(growth(), (art, i) => `      <li><i>${art}</i>${journey[i].year ? `<span 
     </ul>
   </div>
 </div></section>
+<section class="draw" data-draw data-hint="This is where ideas become drawings.|Keep scrolling, I'll draw with you.">
+  <div class="draw__pin">
+  <svg class="draw__art" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"></svg>
+  <div class="wrap draw__text">
+    <h2 class="display display--xl">Creativity Has No Boundaries.</h2>
+    <p class="lead">Every great brand begins with an idea. We turn imagination into meaningful visual experiences.</p>
+  </div>
+  </div>
+</section>
+
 <section class="section band-beige" data-hint="This is how we think."><div class="wrap split split--media">
   ${panel('ink', 'beret')}
   <div class="prose">
@@ -205,6 +203,10 @@ ${each(growth(), (art, i) => `      <li><i>${art}</i>${journey[i].year ? `<span 
   <div><h2>Our vision</h2><p class="statement">A world where the size of a business never limits the strength of its brand.</p></div>
   <div><h2>Our mission</h2><p class="statement">To transform ideas into meaningful brand experiences through creativity, strategy and innovation.</p></div>
 </div></section>
+<section class="promise" data-hint="This is our promise.|Go on, click me. I know a trick!">
+  <div class="wrap"><p class="promise__text">${site.statement.split(' ').map((w, i) => `<span style="--i:${i}"${/^wings/.test(w) ? ' class="is-wings"' : ''}>${esc(w)}</span>`).join(' ')}</p></div>
+</section>
+
 <section class="team section band-beige" id="team" data-hint="This is our team.|Small birds, every one of them can fly.">
   <div class="wrap">
     <div class="section-head">
@@ -296,12 +298,12 @@ const caseBody = (r, p, related) => `
 <article>
 ${dawn({ cls: 'case', before: breadcrumb([['Our Portfolio', `${r}portfolio.html`], [p.title]]), title: p.title, lead: p.short, hint: `This is ${p.title}.|Scroll to see how it was made.` })}
 <div class="wrap"><figure class="wide" data-reveal-img>${picture(r, p.cover, p.alt, { eager: true })}</figure>
-<dl class="facts"><div><dt>Client</dt><dd>${p.client}</dd></div><div><dt>Industry</dt><dd>${p.industry}</dd></div><div><dt>Services</dt><dd>${p.services.join(', ')}</dd></div><div><dt>Project type</dt><dd>${p.type}</dd></div></dl></div>
+<dl class="facts"><div><dt>Client</dt><dd>${p.client}</dd></div>${p.industry ? `<div><dt>Industry</dt><dd>${p.industry}</dd></div>` : ''}${p.services.length ? `<div><dt>Services</dt><dd>${p.services.join(', ')}</dd></div>` : ''}<div><dt>Project type</dt><dd>${p.type}</dd></div></dl></div>
 <section class="section" data-hint="This is the project in short."><div class="wrap split"><h2 class="display display--m" data-lines>Project overview</h2><div class="prose"><p class="lead">${p.overview}</p></div></div></section>
-<section class="section section--flush" data-hint="This was the challenge, and our idea."><div class="wrap pair"><div><h2>The challenge</h2><p class="statement">${p.challenge}</p></div><div><h2>Creative direction</h2><p class="statement">${p.direction}</p></div></div></section>
-<section class="wrap case-gallery" data-hint="These are the results up close.">${p.gallery.map(([n, alt]) => `<figure data-reveal-img>${picture(r, n, alt, { sizes: '(min-width:768px) 50vw, 100vw' })}</figure>`).join('')}</section>
-<section class="section" data-hint="This is how we made it."><div class="wrap split"><h2 class="display display--m" data-lines>Design process</h2><ol class="rows rows--plain">${p.process.map((t) => `<li><p>${t}</p></li>`).join('')}</ol></div></section>
-<section class="section band-beige" data-hint="This is what we delivered."><div class="wrap split"><h2 class="display display--m" data-lines>Our solution</h2><div class="prose"><p class="lead">${p.solution}</p><h3>Deliverables</h3><ul class="ticks">${p.deliverables.map((d) => `<li>${d}</li>`).join('')}</ul></div></div></section>
+${p.challenge || p.direction ? `<section class="section section--flush" data-hint="This was the challenge, and our idea."><div class="wrap pair">${p.challenge ? `<div><h2>The challenge</h2><p class="statement">${p.challenge}</p></div>` : ''}${p.direction ? `<div><h2>Creative direction</h2><p class="statement">${p.direction}</p></div>` : ''}</div></section>` : ''}
+${p.gallery.length ? `<section class="wrap case-gallery" data-hint="These are the results up close.">${p.gallery.map(([n, alt]) => `<figure data-reveal-img>${picture(r, n, alt, { sizes: '(min-width:768px) 50vw, 100vw' })}</figure>`).join('')}</section>` : ''}
+${p.process.length ? `<section class="section" data-hint="This is how we made it."><div class="wrap split"><h2 class="display display--m" data-lines>Design process</h2><ol class="rows rows--plain">${p.process.map((t) => `<li><p>${t}</p></li>`).join('')}</ol></div></section>` : ''}
+${p.solution || p.deliverables.length ? `<section class="section band-beige" data-hint="This is what we delivered."><div class="wrap split"><h2 class="display display--m" data-lines>${p.solution ? 'Our solution' : 'What we delivered'}</h2><div class="prose">${p.solution ? `<p class="lead">${p.solution}</p>` : ''}${p.deliverables.length ? `${p.solution ? '<h3>Deliverables</h3>' : ''}<ul class="ticks">${p.deliverables.map((d) => `<li>${d}</li>`).join('')}</ul>` : ''}</div></div></section>` : ''}
 </article>
 <section class="section" data-hint="Here are more projects like this."><div class="wrap"><div class="section-head"><h2 class="display display--m" data-lines>Related projects</h2>${textLink(`${r}portfolio.html`, 'All projects')}</div>${gallery(r, { filters: false, list: related })}</div></section>
 ${skyCta(r)}`;
@@ -332,7 +334,58 @@ ${each(steps, (s, i) => `<section class="stage" id="${s.title.toLowerCase()}" da
   ${panel(['beige', 'orange', 'ink', 'beige', 'orange'][i], s.prop)}
   <div><h2 class="display">${s.title}</h2><p class="lead">${s.short}</p><p>${s.long}</p><h3>What you get</h3><ul class="ticks">${s.output.map((o) => `<li>${o}</li>`).join('')}</ul></div>
 </div></section>`)}
+<section class="hatch section" id="nest" data-hint="This is the nest.|Every brand begins small, like this egg.|Look, it's hatching!">
+  <div class="wrap hatch__grid">
+    <div class="hatch__text">
+      <span class="label">Beginnings</span>
+      <h2 class="display" data-lines>Every Great Brand Starts Somewhere.</h2>
+      <p class="lead">Just like a sparrow builds its nest with care, we build brands with creativity, purpose and a strong foundation.</p>
+    </div>
+    <div class="hatch__art">${nestScene()}</div>
+  </div>
+</section>
+
 ${skyCta(r)}`,
+});
+
+/* ---------- Packages ---------- */
+const packQuestions = [
+  ['How much does a package cost?', 'It depends on the size of your business and how much you need. Choose a package and we send you a proposal with the price before any work begins.'],
+  ['Can I change what is inside?', 'Yes. Tell us what to add or leave out in the enquiry, or build your own package from our six services.'],
+  ['How long does it take?', 'We agree the scope and the timeline with you before the design work starts. If you have a date in mind, write it in the enquiry.'],
+  ['What if I am not sure?', 'Send us a few lines about your business and choose "Not sure yet". We will suggest where to begin.'],
+];
+export const packagesPage = () => page({
+  file: 'packages.html', current: 'packages.html', title: 'Branding Packages',
+  description: 'Three branding packages from Town Sparrow: Nest for new businesses, Flight for businesses ready to be seen, Sky for businesses ready to grow. Or build your own.',
+  schema: [{ '@type': 'OfferCatalog', name: 'Town Sparrow branding packages', itemListElement: packages.map((p) => ({ '@type': 'Offer', name: `${p.name} package`, description: p.text })) }],
+  body: (r) => `
+${dawn({ cls: 'packages', title: 'Pick Your Pair of Wings.', lead: 'Three packages, from a first logo to a full launch. Choose one, change it, or build your own.', hint: 'Hi! These are our packages.|Pick one and I carry it to the team!', art: `<div class="dawn__art">${parcel(1)}</div>` })}
+<section class="section" id="choose" data-hint="Nest, Flight or Sky?|Each one holds everything in the one before."><div class="wrap">
+  <h2 class="sr-only">Our packages</h2>
+  ${packs(r, parcel)}
+</div></section>
+<section class="section band-beige" id="build" data-hint="This is where you build your own.|Tick what you need."><div class="wrap build">
+  <div><h2 class="display" data-lines>Build your own.</h2><p class="lead">Tick the services you need. We put them together and send you a proposal.</p></div>
+  <form action="contact.html#enquiry" method="get" data-build><fieldset><legend>What does your brand need?</legend>
+${each(services, (s) => `    <label><input type="checkbox" name="with" value="${s.slug}"><span><b>${s.title}</b><span>${s.short}</span></span></label>`)}
+  </fieldset><p class="build__error" role="alert" data-build-error></p><button class="btn" type="submit">Ask for This Package</button></form>
+</div></section>
+<section class="section" data-hint="This is what happens next."><div class="wrap">
+  <div class="section-head"><h2 class="display" data-lines>What happens after you choose</h2></div>
+  <ol class="next3">
+      <li><h3>You choose</h3><p>Pick a package and tell us about your business. It takes a few lines.</p></li>
+      <li><h3>We talk</h3><p>We go through what you need, adjust the package and send you a proposal with the price and the timeline.</p></li>
+      <li><h3>We take off</h3><p>You say yes and we begin. Every stage ends with something you can see and use.</p></li>
+    </ol>
+</div></section>
+<section class="section section--flush" data-hint="Any questions? Ask me!"><div class="wrap split">
+  <h2 class="display" data-lines>Good questions</h2>
+  <div class="folds">
+${each(packQuestions, ([t, d], i) => `    <details name="ask"${i === 0 ? ' open' : ''}><summary>${t}</summary><p>${d}</p></details>`)}
+  </div>
+</div></section>
+${skyCta(r, { packs: false })}`,
 });
 
 /* ---------- Contact ---------- */
@@ -348,13 +401,14 @@ export const contact = () => {
   <div class="contact__intro">${dawn({ cls: 'contact', title: "Let's Build Something Extraordinary.", lead: "Tell us where your business is today and where you'd like it to go. A few lines are enough to begin.", hint: 'Hi! This is where you write to us.|Fill in the form and I carry it over.', after: contacts.length ? `<ul class="contact__links">${contacts.map(([l, h, t]) => `<li><span>${l}</span><a href="${esc(h)}">${esc(t)}</a></li>`).join('')}</ul>` : '', art: `<div class="stamp" aria-hidden="true">${bird('letter')}</div><svg class="postmark" viewBox="0 0 200 90" fill="none" stroke="#17191c" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="45" cy="45" r="40"/><circle cx="45" cy="45" r="28"/><path d="M92 24q14-10 28 0t28 0 28 0 22 0M95 38q14-10 28 0t28 0 28 0 20 0M95 52q14-10 28 0t28 0 28 0 20 0M92 66q14-10 28 0t28 0 28 0 22 0"/></svg>` })}
   </div>
   <form class="form" id="enquiry" novalidate method="post" action="${esc(site.formEndpoint)}" data-form data-email="${esc(site.email)}">
+    <div class="chosen" data-chosen hidden><h2></h2><p></p>${textLink('packages.html', 'See all packages')}</div>
     <p class="form__note">Fields marked <span class="req">*</span> are required.</p>
     <div class="form__grid">
     ${field('name', 'Full name', '<input id="name" name="name" autocomplete="name" required maxlength="100">')}
     ${field('business', 'Business name', '<input id="business" name="business" autocomplete="organization" required maxlength="120">')}
     ${field('email', 'Email address', '<input id="email" name="email" type="email" autocomplete="email" required maxlength="160">')}
     ${field('phone', 'Phone number', '<input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="24">')}
-    ${field('service', 'Required service', `<select id="service" name="service" required><option value="">Choose a service</option>${services.map((s) => `<option value="${s.title}">${s.title}</option>`).join('')}<option>Several services</option><option>Not sure yet</option></select>`)}
+    ${field('service', 'Package or service', `<select id="service" name="service" required><option value="">Choose a package or service</option><optgroup label="Packages">${packages.map((p) => `<option value="${p.name} package" data-package="${p.slug}" data-text="${esc(`${p.after ? `Everything in ${p.after}, plus: ` : ''}${p.includes.join(', ')}.`)}">${p.name} package</option>`).join('')}<option data-package="own">Build your own package</option></optgroup><optgroup label="Services">${services.map((s) => `<option value="${s.title}" data-service="${s.slug}">${s.title}</option>`).join('')}</optgroup><option>Several services</option><option>Not sure yet</option></select>`)}
     ${field('budget', 'Project budget', `<select id="budget" name="budget"><option value="">Prefer not to say</option>${site.budgets.map((b) => `<option>${esc(b)}</option>`).join('')}</select>`, { required: false })}
     ${field('message', 'Project description', '<textarea id="message" name="message" rows="5" required minlength="20" maxlength="3000"></textarea>')}
     </div>

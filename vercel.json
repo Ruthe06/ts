@@ -1,0 +1,29 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node tools/vercel.mjs",
+  "outputDirectory": "dist",
+  "regions": ["dub1"],
+  "functions": { "api/index.mjs": { "maxDuration": 300, "includeFiles": "content/**", "excludeFiles": "{_versions,assets,css,js,dist,panel/data,panel/public/face,projects,services}/**" } },
+  "crons": [{ "path": "/api/tick", "schedule": "30 19 * * *" }],
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api/index?_path=/api/:path*" },
+    { "source": "/assets/images/:name", "destination": "/api/index?_path=/assets/images/:name" },
+    { "source": "/admin", "destination": "/panel/admin.html" },
+    { "source": "/admin/", "destination": "/panel/admin.html" },
+    { "source": "/staff", "destination": "/panel/staff.html" },
+    { "source": "/staff/", "destination": "/panel/staff.html" },
+    { "source": "/client/:token", "destination": "/panel/client.html" },
+    { "source": "/client/:token/", "destination": "/panel/client.html" }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "X-Content-Type-Options", "value": "nosniff" }] },
+    { "source": "/:page(admin|client|panel)/:rest*", "headers": [
+      { "key": "Content-Security-Policy", "value": "default-src 'self'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; connect-src 'self' https://*.supabase.co wss://*.supabase.co" },
+      { "key": "Referrer-Policy", "value": "no-referrer" }, { "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/staff/:rest*", "headers": [
+      { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; connect-src 'self' https://*.supabase.co wss://*.supabase.co" },
+      { "key": "Referrer-Policy", "value": "no-referrer" }, { "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/panel/face/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+  ]
+}

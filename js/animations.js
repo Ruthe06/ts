@@ -103,8 +103,7 @@
       .from('.hero__sun', { yPercent: 70, duration: 2, ease: 'power3.out' }, 0)
       .from('.hero__title .line', { yPercent: 115, duration: 1.2, stagger: 0.12, ease: 'power4.out' }, 0.15)
       .from('.hero__text > *', { y: 28, opacity: 0, duration: 0.9, stagger: 0.12, ease }, 0.6)
-      .from('.hero__wires', { opacity: 0, duration: 0.8 }, 0.8)
-      .from('[data-ring]', { yPercent: 50, opacity: 0, duration: 1.4, ease, clearProps: 'transform,opacity' }, 0.5);
+      .from('[data-parade]', { xPercent: 60, opacity: 0, duration: 1.7, ease, clearProps: 'transform,opacity' }, 0.5);
   }
 
   /* Text and pictures come in from their own side of the page, then stay still.

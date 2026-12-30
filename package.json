@@ -3,11 +3,19 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
   "description": "Town Sparrow - Branding Co. Static site: HTML, CSS and vanilla JavaScript.",
   "scripts": {
     "pages": "node tools/build.mjs",
     "dist": "node tools/build.mjs --dist",
-    "images": "node tools/images.mjs"
+    "images": "node tools/images.mjs",
+    "panel": "node panel/server.mjs"
   },
-  "devDependencies": { "esbuild": "^0.25.0", "sharp": "^0.34.0" }
+  "dependencies": {
+    "@vercel/functions": "^4.0.9",
+    "esbuild": "^0.25.0",
+    "sharp": "^0.34.0"
+  }
 }

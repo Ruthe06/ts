@@ -1,14 +1,17 @@
 // Builds every HTML page from content/*.json.   npm run pages
 // With --dist it also writes a minified copy of the site to dist/.   npm run dist
+// With SITE_DATA set (the admin panel online) nothing in this folder is touched: the finished site goes to SITE_DATA/dist.
 import fs from 'node:fs';
 import path from 'node:path';
 import * as pages from './pages.mjs';
 import { site, services, projects, clients, testimonials, team } from './lib.mjs';
 
-const root = path.resolve(import.meta.dirname, '..');
+const root = path.resolve(import.meta.dirname, '..'), own = process.env.SITE_DATA && path.resolve(process.env.SITE_DATA);
+const home = own || root, next = path.join(home, 'dist-next'), pagesTo = own ? next : root;
+if (own || process.argv.includes('--dist')) fs.rmSync(next, { recursive: true, force: true });
 const write = (file, text) => {
-  fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
-  fs.writeFileSync(path.join(root, file), text);
+  fs.mkdirSync(path.dirname(path.join(pagesTo, file)), { recursive: true });
+  fs.writeFileSync(path.join(pagesTo, file), text);
 };
 
 const out = {
@@ -16,6 +19,7 @@ const out = {
   'about.html': pages.about(),
   'services.html': pages.servicesPage(),
   'portfolio.html': pages.portfolio(),
+  'packages.html': pages.packagesPage(),
   'process.html': pages.processPage(),
   'contact.html': pages.contact(),
   'privacy-policy.html': pages.privacy(),
@@ -26,6 +30,8 @@ const out = {
 for (const s of services) out[`services/${s.slug}.html`] = pages.serviceDetail(s);
 for (const p of projects) out[`projects/${p.slug}.html`] = pages.caseStudy(p);
 for (const [file, html] of Object.entries(out)) write(file, html);
+/* pages of deleted projects go too; this folder only holds pages made here */
+if (!own) for (const f of fs.readdirSync(path.join(root, 'projects'))) if (f.endsWith('.html') && !out[`projects/${f}`]) fs.rmSync(path.join(root, 'projects', f));
 
 const base = site.siteUrl.replace(/\/$/, '');
 const listed = Object.keys(out).filter((f) => !/404|template/.test(f));
@@ -42,18 +48,24 @@ if (waiting.length) console.warn(`Note: the site still shows stand-ins for ${wai
 
 if (process.argv.includes('--dist')) {
   const { transform } = await import('esbuild');
-  const dist = path.join(root, 'dist');
-  fs.rmSync(dist, { recursive: true, force: true });
-  for (const item of ['assets', 'css', 'js', 'robots.txt', 'sitemap.xml', ...Object.keys(out)]) {
+  const dist = path.join(home, 'dist');
+  for (const item of ['assets', 'css', 'js', ...(own ? [] : ['robots.txt', 'sitemap.xml', ...Object.keys(out)])]) {
     const from = path.join(root, item);
-    if (fs.existsSync(from)) fs.cpSync(from, path.join(dist, item), { recursive: true });
+    if (fs.existsSync(from)) fs.cpSync(from, path.join(next, item), { recursive: true });
   }
+  if (own && fs.existsSync(path.join(own, 'images'))) fs.cpSync(path.join(own, 'images'), path.join(next, 'assets/images'), { recursive: true });
   for (const dir of ['css', 'js']) {
-    for (const f of fs.readdirSync(path.join(dist, dir)).filter((n) => /\.(css|js)$/.test(n))) {
-      const file = path.join(dist, dir, f);
+    for (const f of fs.readdirSync(path.join(next, dir)).filter((n) => /\.(css|js)$/.test(n))) {
+      const file = path.join(next, dir, f);
       const { code } = await transform(fs.readFileSync(file, 'utf8'), { loader: dir, minify: true });
       fs.writeFileSync(file, code);
     }
   }
+  /* only now the finished files replace the old ones, so visitors never meet a half-built site */
+  const files = (d) => (fs.existsSync(d) ? fs.readdirSync(d, { recursive: true, withFileTypes: true }).filter((f) => f.isFile()).map((f) => path.relative(d, path.join(f.parentPath, f.name))) : []);
+  const fresh = files(next);
+  for (const f of fresh) { const to = path.join(dist, f), data = fs.readFileSync(path.join(next, f)); if (fs.existsSync(to) && fs.statSync(to).size === data.length && fs.readFileSync(to).equals(data)) continue; fs.mkdirSync(path.dirname(to), { recursive: true }); fs.writeFileSync(to, data); }
+  for (const f of files(dist)) if (!fresh.includes(f)) fs.rmSync(path.join(dist, f));
+  fs.rmSync(next, { recursive: true, force: true });
   console.log('Minified copy written to dist/');
 }

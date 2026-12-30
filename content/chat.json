@@ -1,19 +1,105 @@
 {
   "hello": "Hi! I'm the town sparrow. Ask me anything about our work, or pick one of these.",
-  "start": ["What do you do?", "How much does it cost?", "I need a website", "How can I contact you?"],
+  "start": ["Show me your packages", "What do you do?", "How much does it cost?", "How can I contact you?"],
   "unknown": "Hmm, I don't know that one yet. I'm a small bird! Our team will know. Shall I carry your question to them?",
   "answers": [
-    { "id": "greeting", "keys": ["hi", "hello", "hey", "hai", "vanakkam", "good morning", "good evening", "வணக்கம்", "ஹாய்"], "text": "Hello! Nice to see you here. What does your business need?", "next": ["What do you do?", "I need a logo", "How do you work?"] },
-    { "id": "services", "keys": ["service", "services", "what do you do", "offer", "help me", "help with", "need help", "சேவை"], "text": "We have six services: {services}. Which one sounds right for you?", "links": [["See all services", "services.html"]], "next": ["I need a logo", "I need a website", "I need marketing"] },
-    { "id": "price", "keys": ["price", "prices", "pricing", "cost", "costs", "how much", "budget", "rate", "rates", "charge", "charges", "fee", "fees", "quote", "quotation", "expensive", "விலை", "எவ்வளவு"], "text": "Every project is a different size, so there is no fixed price list. Tell us what you need and your budget range in the enquiry form, and the team will prepare a proposal for you.", "links": [["Ask for a proposal", "contact.html#enquiry"]], "next": ["How do you work?", "What do you do?"] },
-    { "id": "time", "keys": ["how long", "time", "timeline", "deadline", "days", "weeks", "duration", "urgent", "fast", "quickly"], "text": "It depends on the size of the work. We agree the scope and the timeline with you in the second step, Define, before any design begins. If you have a date in mind, write it in the enquiry.", "links": [["Send an enquiry", "contact.html#enquiry"], ["See our process", "process.html"]] },
-    { "id": "process", "keys": ["process", "how do you work", "how it works", "steps", "stages", "start", "begin", "next step"], "text": "Five steps: Discover, Define, Design, Develop and Grow. Each one ends with something you can see and use.", "links": [["Fly through the process", "process.html"]], "next": ["How much does it cost?", "How long does it take?"] },
-    { "id": "portfolio", "keys": ["portfolio", "work", "works", "project", "projects", "sample", "samples", "example", "examples", "case study"], "text": "Come, I'll show you. Our portfolio holds identity, packaging, website and film work.", "links": [["Open our portfolio", "portfolio.html"]] },
-    { "id": "about", "keys": ["who are you", "about", "story", "team", "company", "sparrow", "your name", "journey"], "text": "Town Sparrow is a branding company named after the small bird that lives in every town. We help small beginnings become brands people remember.", "links": [["Read our story", "about.html"]] },
-    { "id": "problem", "keys": ["problem", "problems", "issue", "error", "not working", "broken", "bug", "slow", "cannot", "can't", "fix"], "text": "Oh no! Tell me what went wrong and I'll carry it to the team. If it is about this website, reloading the page often helps first.", "links": [["Report it to the team", "contact.html#enquiry"]] },
-    { "id": "redesign", "keys": ["rebrand", "rebranding", "redesign", "new look", "refresh"], "text": "A fresh start, lovely! We begin by listening: what already works, what doesn't, and what people should remember. Then we shape the new identity.", "links": [["See Brand Identity", "services/branding.html"], ["Tell us about it", "contact.html#enquiry"]] },
-    { "id": "thanks", "keys": ["thanks", "thank you", "thank", "ok", "okay", "great", "super", "nandri", "நன்றி"], "text": "Always happy to help! I'll be sitting right here if you need me." , "next": ["How can I contact you?"] },
-    { "id": "bye", "keys": ["bye", "goodbye", "see you"], "text": "Fly safe! Come back any time." }
+    {
+      "id": "greeting",
+      "keys": ["hi", "hello", "hey", "hai", "vanakkam", "good morning", "good evening", "வணக்கம்", "ஹாய்"],
+      "text": "Hello! Nice to see you here. What does your business need?",
+      "next": ["What do you do?", "I need a logo", "How do you work?"]
+    },
+    {
+      "id": "services",
+      "keys": ["service", "services", "what do you do", "offer", "help me", "help with", "need help", "சேவை"],
+      "text": "We have six services: {services}. Which one sounds right for you?",
+      "links": [
+        ["See all services", "services.html"]
+      ],
+      "next": ["I need a logo", "I need a website", "I need marketing"]
+    },
+    {
+      "id": "packages",
+      "keys": ["package", "packages", "plan", "plans", "buy", "order", "purchase", "nest", "flight", "sky", "பேக்கேஜ்"],
+      "text": "We have three packages. Nest is for a business just beginning, Flight adds a website and artwork, and Sky adds strategy, campaigns and film. You can also build your own.",
+      "links": [
+        ["See our packages", "packages.html"],
+        ["Build your own", "packages.html#build"]
+      ],
+      "next": ["How much does it cost?", "How long does it take?"]
+    },
+    {
+      "id": "price",
+      "keys": ["price", "prices", "pricing", "cost", "costs", "how much", "budget", "rate", "rates", "charge", "charges", "fee", "fees", "quote", "quotation", "expensive", "விலை", "எவ்வளவு"],
+      "text": "It depends on the package and the size of your business. Choose a package and the team sends you a proposal with the price before any work begins.",
+      "links": [
+        ["See our packages", "packages.html"],
+        ["Ask for a proposal", "contact.html#enquiry"]
+      ],
+      "next": ["How do you work?", "What do you do?"]
+    },
+    {
+      "id": "time",
+      "keys": ["how long", "time", "timeline", "deadline", "days", "weeks", "duration", "urgent", "fast", "quickly"],
+      "text": "It depends on the size of the work. We agree the scope and the timeline with you in the second step, Define, before any design begins. If you have a date in mind, write it in the enquiry.",
+      "links": [
+        ["Send an enquiry", "contact.html#enquiry"],
+        ["See our process", "process.html"]
+      ]
+    },
+    {
+      "id": "process",
+      "keys": ["process", "how do you work", "how it works", "steps", "stages", "start", "begin", "next step"],
+      "text": "Five steps: Discover, Define, Design, Develop and Grow. Each one ends with something you can see and use.",
+      "links": [
+        ["Fly through the process", "process.html"]
+      ],
+      "next": ["How much does it cost?", "How long does it take?"]
+    },
+    {
+      "id": "portfolio",
+      "keys": ["portfolio", "work", "works", "project", "projects", "sample", "samples", "example", "examples", "case study"],
+      "text": "Come, I'll show you. Our portfolio holds identity, packaging, website and film work.",
+      "links": [
+        ["Open our portfolio", "portfolio.html"]
+      ]
+    },
+    {
+      "id": "about",
+      "keys": ["who are you", "about", "story", "team", "company", "sparrow", "your name", "journey"],
+      "text": "Town Sparrow is a branding company named after the small bird that lives in every town. We help small beginnings become brands people remember.",
+      "links": [
+        ["Read our story", "about.html"]
+      ]
+    },
+    {
+      "id": "problem",
+      "keys": ["problem", "problems", "issue", "error", "not working", "broken", "bug", "slow", "cannot", "can't", "fix"],
+      "text": "Oh no! Tell me what went wrong and I'll carry it to the team. If it is about this website, reloading the page often helps first.",
+      "links": [
+        ["Report it to the team", "contact.html#enquiry"]
+      ]
+    },
+    {
+      "id": "redesign",
+      "keys": ["rebrand", "rebranding", "redesign", "new look", "refresh"],
+      "text": "A fresh start, lovely! We begin by listening: what already works, what doesn't, and what people should remember. Then we shape the new identity.",
+      "links": [
+        ["See Brand Identity", "services/branding.html"],
+        ["Tell us about it", "contact.html#enquiry"]
+      ]
+    },
+    {
+      "id": "thanks",
+      "keys": ["thanks", "thank you", "thank", "ok", "okay", "great", "super", "nandri", "நன்றி"],
+      "text": "Always happy to help! I'll be sitting right here if you need me.",
+      "next": ["How can I contact you?"]
+    },
+    {
+      "id": "bye",
+      "keys": ["bye", "goodbye", "see you"],
+      "text": "Fly safe! Come back any time."
+    }
   ],
   "services": {
     "branding": ["logo", "logos", "brand", "branding", "identity", "guidelines", "strategy", "லோகோ"],

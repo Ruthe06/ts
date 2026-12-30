@@ -101,22 +101,6 @@ html:not(.js) .nav { position: static; visibility: visible; clip-path: none; hei
 html:not(.js) .menu-btn { display: none; }
 html:not(.js) .header { position: static; height: auto; }
 
-/* The ring. --p is the viewing distance; js/ring.js sets the transforms */
-.ring { --p: clamp(340px, min(31vw, 50svh), 600px); --r: calc(var(--p) * 1.8); --w: calc(var(--r) * .382); --h: calc(var(--w) * 1.34); position: relative; flex: 1; min-height: calc(var(--p) * .74); margin-top: 8px; touch-action: pan-y; }
-.ring__stage { display: flex; gap: 14px; padding: 24px var(--gutter); overflow-x: auto; }
-.ring__card { flex: none; width: 200px; height: 268px; }
-.ring__card a { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 20px; background: var(--beige); -webkit-user-select: none; user-select: none; }
-.ring__card :is(picture, img, video) { width: 100%; height: 100%; object-fit: cover; }
-.ring__card video { position: absolute; inset: 0; z-index: 1; }
-.ring__label { position: absolute; z-index: 2; inset: auto 0 0; padding: 60px 14px 12px; background: linear-gradient(#17191c00, #17191cd9); color: var(--white); font: 600 1.0625rem/1.25 var(--head); }
-.ring__label span { display: block; font: 400 .875rem/1.4 var(--body); }
-.ring.is-live { perspective: var(--p); cursor: grab; }
-.ring.is-live.is-dragging, .ring.is-dragging a { cursor: grabbing; }
-.ring.is-live .ring__stage { position: absolute; left: 50%; top: 50%; width: 0; height: 0; padding: 0; overflow: visible; display: block; transform-style: preserve-3d; transform: translateZ(var(--p)); }
-.ring.is-live .ring__card { position: absolute; width: var(--w); height: var(--h); left: calc(var(--w) / -2); top: calc(var(--h) / -2); backface-visibility: hidden; }
-.ring.is-live .ring__card a { border-radius: calc(var(--w) * .07); }
-.ring.is-live .ring__label { opacity: 0; }
-.ring.is-live a:focus-visible { outline: 6px solid var(--orange); outline-offset: 4px; }
 
 .section-head { display: grid; gap: 24px; margin-bottom: clamp(40px, 5vw, 80px); justify-items: start; }
 .section-head .display { max-width: 11em; }

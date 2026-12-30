@@ -92,3 +92,14 @@ export const posters = {
   'poster-wire': `<rect width="1600" height="1200" fill="${IVORY}"/><circle cx="800" cy="1200" r="520" fill="${ORANGE}"/><g fill="none" stroke="${INK}" stroke-width="8"><path d="M0 470Q800 640 1600 470M0 760Q800 930 1600 760"/></g>${place('perch', '', 560, 549, 1.9)}${place('perch', '', 850, 555, 1.9, -1)}${place('perch', 'crown', 700, 844, 1.9)}${place('perch', '', 1010, 841, 1.9, -1)}`,
   'poster-nest': `<rect width="1600" height="1200" fill="${TAN}"/><g transform="translate(200 210) scale(1.48)" fill="none" stroke-linecap="round" stroke-linejoin="round">${nestScene().replace(/<svg[^>]*>|<\/svg>/g, '').replace(/<path data-shell-top[^>]*>/, '')}</g>`,
 };
+
+/** A parcel for each package: one sparrow on a small box, two lifting a bigger one, three lifting the biggest. */
+const pale = (s) => s.replace(/(data-part="(?:near|far|tail)"[^>]*?)stroke="[^"]*" stroke-width="4"/g, `$1stroke="${IVORY}" stroke-width="5" paint-order="stroke"`);
+const box = (x, y, w, h) => `<g stroke="${INK}" stroke-width="5"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${TAN}"/><path d="M${x} ${y + h * 0.24}H${x + w}"/><rect x="${x + w / 2 - 15}" y="${y}" width="30" height="${h}" fill="${IVORY}"/></g><circle cx="${x + w / 2}" cy="${y + h * 0.6}" r="${h * 0.23}" fill="${ORANGE}" stroke="${INK}" stroke-width="5"/><g transform="translate(${x + w / 2 - h * 0.055} ${y + h * 0.44}) scale(${h * 0.0027})"><path d="M20 4C38 22 38 58 27 84L31 88L24 90L20 98C6 84 2 66 6 58L2 52L8 46C6 30 10 14 20 4Z" fill="${WHITE}"/><path d="M21 22C22 52 21 84 17 116" stroke="${INK}" stroke-width="5"/></g>`;
+const aloft = (x, y, k, beat, tone) => { const s = Sparrow.flying('', [beat, 0]); return `<g transform="translate(${x} ${y}) scale(${k})">${tone ? pale(s) : s}<path d="M-7 36L-2 58M8 36L2 58" stroke="${ORANGE}" stroke-width="5"/></g>`; };
+const cord = (list, tone) => `<path d="${list.map(([a, b, c, d]) => `M${a} ${b}L${c} ${d}`).join('')}" stroke="${tone}" stroke-width="4"/>`;
+export const parcel = (size) => `<svg viewBox="0 0 400 300" ${Sparrow.attrs} aria-hidden="true">${[
+  () => `<path d="M40 262H360" stroke="${INK}" stroke-width="5"/>${box(132, 158, 136, 104)}<g transform="translate(196 157) scale(.92)">${Sparrow.perched('')}</g>`,
+  () => cord([[134, 142, 128, 184], [272, 130, 272, 184]], INK) + box(110, 184, 180, 100) + aloft(134, 106, 0.64, 0.02) + aloft(272, 94, 0.64, 0.3),
+  () => cord([[92, 156, 100, 188], [204, 118, 200, 188], [316, 144, 300, 188]], IVORY) + box(84, 188, 232, 98).replace(/stroke="#17191c"/g, 'stroke="#0c0d0f"') + aloft(92, 122, 0.58, 0.3, 1) + aloft(204, 84, 0.58, 0.02, 1) + aloft(316, 110, 0.58, 0.62, 1),
+][size]()}</svg>`;

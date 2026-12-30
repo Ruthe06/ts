@@ -59,6 +59,13 @@
     });
   });
 
+  /* Build your own package: at least one service */
+  document.querySelector('[data-build]')?.addEventListener('submit', (e) => {
+    const none = !e.target.querySelector(':checked');
+    e.target.querySelector('[data-build-error]').textContent = none ? 'Tick at least one service.' : '';
+    if (none) { e.preventDefault(); e.target.querySelector('input').focus(); }
+  });
+
   /* Enquiry form */
   const form = document.querySelector('[data-form]');
   if (!form) return;
@@ -72,19 +79,40 @@
       const draft = JSON.parse(sessionStorage.getItem('tsDraft') || 'null');
       if (!draft) return;
       sessionStorage.removeItem('tsDraft');
-      const service = form.querySelector('#service'), message = form.querySelector('#message');
+      const message = form.querySelector('#message');
       if (draft.service && !service.value) service.value = draft.service;
       if (draft.message && !message.value) message.value = draft.message;
     } catch { /* private mode */ }
   };
+  /* The package chosen on another page: contact.html?package=flight, or ?with=branding&with=web-development */
+  const service = form.querySelector('#service'), chosen = form.querySelector('[data-chosen]'), asked = new URLSearchParams(window.location.search);
+  let own = '';
+  const show = () => {
+    const o = service.selectedOptions[0], pack = o?.dataset.package;
+    chosen.hidden = !pack || (pack === 'own' && !own);
+    if (chosen.hidden) return;
+    chosen.querySelector('h2').textContent = pack === 'own' ? 'Your own package' : `You chose ${o.text.replace(' package', '')}`;
+    chosen.querySelector('p').textContent = pack === 'own' ? `${own}.` : o.dataset.text;
+  };
+  const choose = () => {
+    const message = form.querySelector('#message'), list = asked.getAll('with').map((s) => [...service.options].find((o) => o.dataset.service === s)?.text).filter(Boolean);
+    const option = [...service.options].find((o) => o.dataset.package && o.dataset.package === (list.length ? 'own' : asked.get('package')));
+    if (!option) return;
+    own = list.join(', ');
+    service.value = option.value;
+    if (!message.value) message.value = list.length ? `I'd like a package with: ${own}.\n` : `I'd like the ${option.text} for my business.\n`;
+  };
+  choose();
+  service.addEventListener('change', show);
   fill();
+  show();
   document.addEventListener('draft', fill);
   const opened = Date.now();
   const names = { name: 'your full name', business: 'your business name', email: 'your email address', phone: 'your phone number', message: 'a short project description' };
 
   const problem = ({ id, value, required, type, minLength }) => {
     const v = value.trim();
-    if (!v) return !required ? '' : id === 'service' ? 'Choose the service you need, or "Not sure yet".' : `Enter ${names[id]}.`;
+    if (!v) return !required ? '' : id === 'service' ? 'Choose a package or service, or "Not sure yet".' : `Enter ${names[id]}.`;
     if (type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Enter an email address like name@example.com.';
     if (type === 'tel' && !(/^[+\d][\d\s().-]*$/.test(v) && v.replace(/\D/g, '').length >= 7)) return 'Enter a phone number with at least 7 digits.';
     if (minLength > 0 && v.length < minLength) return `Add a little more detail, at least ${minLength} characters.`;

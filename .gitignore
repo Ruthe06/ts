@@ -1,2 +1,9 @@
 node_modules/
 dist/
+# client data of the panels: never commit
+panel/data/
+*.db
+*.db-*
+_versions/
+.vercel/
+*-site/

@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "nest", "name": "Nest", "for": "For a business that is just beginning.",
+    "text": "The first things people see: a name mark, a look, and the pieces you hand over every day.",
+    "price": "", "suggested": false, "after": "",
+    "includes": ["Logo Design", "Visual Identity: colours, type and patterns", "Brand Guidelines", "Business card and letterhead"]
+  },
+  {
+    "slug": "flight", "name": "Flight", "for": "For a business that is ready to be seen.",
+    "text": "Your brand, plus a website and the artwork to take it out into town.",
+    "price": "", "suggested": true, "after": "Nest",
+    "includes": ["Business Website", "Marketing Creatives", "Social Media Content", "Packaging or print design"]
+  },
+  {
+    "slug": "sky", "name": "Sky", "for": "For a business that is ready to grow.",
+    "text": "The full flock: strategy, campaigns and film working together under one brand.",
+    "price": "", "suggested": false, "after": "Flight",
+    "includes": ["Brand Strategy", "Social Media Marketing", "Meta Advertising", "Brand Video"]
+  }
+]

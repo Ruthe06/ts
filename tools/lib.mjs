@@ -5,7 +5,9 @@ import { createHash } from 'node:crypto';
 import { bird, plume } from './art.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
-const json = (f) => JSON.parse(fs.readFileSync(path.join(root, 'content', f), 'utf8'));
+/* online, what the admin changed in the panel is kept outside the program folder (SITE_DATA) and wins over content/ */
+const kept = (f) => process.env.SITE_DATA && fs.existsSync(path.join(process.env.SITE_DATA, 'content', f)) && path.join(process.env.SITE_DATA, 'content', f);
+const json = (f, own = kept(f)) => JSON.parse(fs.readFileSync(own || path.join(root, 'content', f), 'utf8'));
 export const site = json('site.json');
 export const services = json('services.json');
 export const projects = json('projects.json');
@@ -14,8 +16,9 @@ export const heroItems = json('hero.json');
 export const clients = json('clients.json');
 export const testimonials = json('testimonials.json');
 export const team = json('team.json');
+export const packages = json('packages.json');
 export const journey = json('journey.json');
-const images = json('images.json');
+export const images = { ...json('images.json', ''), ...(kept('images.json') ? json('images.json') : {}) };
 
 export const categories = [
   ['all', 'All Projects'], ['branding', 'Branding'], ['graphic-design', 'Graphic Design'],
@@ -47,7 +50,7 @@ const header = (r, current) => `<a class="skip" href="#main">Skip to content</a>
     <ul class="nav__list">
 ${each(nav, ([href, label]) => `      <li><a href="${r}${href}"${current === href ? ' aria-current="page"' : ''}>${label}</a></li>`)}
     </ul>
-    <a class="btn btn--small" href="${r}contact.html#enquiry">Let's Talk</a>
+    <a class="btn btn--small" href="${r}packages.html">See Packages</a>
   </nav>
   <div class="header__tools">
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu><span class="menu-btn__label">Menu</span><span class="menu-btn__bars" aria-hidden="true"></span></button>
@@ -107,7 +110,7 @@ const footer = (r) => {
       <p>${site.statement}</p>
     </div>
     <nav aria-label="Quick links"><h2>Quick links</h2><ul>
-${each(nav, ([href, label]) => `      <li><a href="${r}${href}">${label}</a></li>`)}
+${each([...nav.slice(0, 4), ['packages.html', 'Packages'], ...nav.slice(4)], ([href, label]) => `      <li><a href="${r}${href}">${label}</a></li>`)}
     </ul></nav>
     <nav aria-label="Services"><h2>Services</h2><ul>
 ${each(services, (s) => `      <li><a href="${r}services/${s.slug}.html">${s.title}</a></li>`)}
@@ -133,12 +136,12 @@ export const dawn = ({ cls, title, lead = '', before = '', after = '', art = '',
 </section>`;
 
 /** Closing call to action, "The Sky". The flock lands on the headline. */
-export const skyCta = (r, { title = 'Ready to Give Your Brand Wings?', text = "Let's build something meaningful, memorable and extraordinary together.", id = '' } = {}) => `<section class="sky"${id ? ` id="${id}"` : ''} data-flock="4" data-flock-small="2" data-size="40" data-flock-now data-hint="This is where we start together.|Tell us about your project!">
+export const skyCta = (r, { title = 'Ready to Give Your Brand Wings?', text = "Let's build something meaningful, memorable and extraordinary together.", id = '', packs = true } = {}) => `<section class="sky"${id ? ` id="${id}"` : ''} data-flock="4" data-flock-small="2" data-size="40" data-flock-now data-hint="This is where we start together.|Tell us about your project!">
   <div class="sky__clip" aria-hidden="true"><div class="sky__sun"></div></div>
   <div class="wrap sky__content">
     <h2 class="display display--xl" data-perch>${title}</h2>
     <p class="lead">${text}</p>
-    ${button(`${r}contact.html#enquiry`, "Let's Talk About Your Project")}
+    <div class="actions">${packs ? button(`${r}packages.html`, 'See Our Packages') : ''}${button(`${r}contact.html#enquiry`, "Let's Talk About Your Project", packs ? 'btn--ghost' : '')}</div>
   </div>
 </section>`;
 
@@ -215,8 +218,18 @@ ${body(r)}
 </main>
 ${footer(r)}
 <script type="application/json" data-chat>${chatJson}</script>
-${['vendor/gsap.min', 'navigation', 'sparrow', 'main', 'sound', 'flock', 'ring', 'interactions', 'process', 'home', 'animations', 'guide', 'delight', 'chat'].map((s) => `<script defer src="${r}js/${s}.js?v=${version}"></script>`).join('\n')}
+${['vendor/gsap.min', 'navigation', 'sparrow', 'main', 'sound', 'flock', 'parade', 'deck', 'interactions', 'process', 'home', 'animations', 'guide', 'delight', 'chat'].map((s) => `<script defer src="${r}js/${s}.js?v=${version}"></script>`).join('\n')}
 </body>
 </html>
 `.replace(/\n{2,}/g, '\n');
 }
+
+/** The packages, on the home page and on their own page. A price shows as soon as content/packages.json has one. */
+export const packs = (r, parcel) => `<div class="packs">
+${each(packages, (p, i) => `  <article class="pack pack--${p.slug}" id="package-${p.slug}"><div class="pack__art">${parcel(i)}</div>
+    <div class="pack__body"><h3>${p.name}${p.suggested ? '<span class="pack__tag">Our suggestion</span>' : ''}</h3><p class="pack__for">${p.for}</p><p class="pack__text">${p.text}</p>
+      <ul>${p.after ? `<li class="pack__all">Everything in ${p.after}, plus:</li>` : ''}${p.includes.map((t) => `<li>${t}</li>`).join('')}</ul>
+      <p class="pack__price">${p.price ? esc(p.price) : 'Price on request'}</p>
+      ${button(`${r}contact.html?package=${p.slug}#enquiry`, `Choose ${p.name}`, p.suggested ? 'btn--orange' : '')}</div>
+  </article>`)}
+</div>`;

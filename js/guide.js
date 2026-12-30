@@ -119,7 +119,7 @@
   };
   const WORDS = 'h1,h2,h3,p,li,.wire__birds span,.stairs a,dt,dd,summary,label,.label,.btn,.link,.filters button,.crew__tabs button';
   const SOLID = 'input,select,textarea,.btn,.filters button,.crew__tabs button,.header__logo,.nav,.menu-btn,.scene-bird,.flyer,.process__dots,.marquee__track,.quotes__nav,.chat__open,.find__map,.missing';
-  const PICTURES = '.wall,.wire__birds .bird,.stamp,.ring__card,.project__media,.panel,.mark__logo,.nest-art,.crew__panel > .bird,.tool,.wide,.case-gallery figure,.team__photo,.journey__line i';
+  const PICTURES = '.wall,.wire__birds .bird,.stamp,.carrier,.deck__card,.pack__art,.project__media,.panel,.mark__logo,.nest-art,.crew__panel > .bird,.tool,.wide,.case-gallery figure,.team__photo,.journey__line i';
   /* the browser keeps the list of what is in view, so nothing has to be searched for later */
   const inView = new Map(), kind = new Map();
   const watch = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) inView.set(e.target, kind.get(e.target)); else inView.delete(e.target); }), { rootMargin: '60px' });
@@ -137,7 +137,7 @@
     const add = (box, cost, pad) => { const r = moved(box, owner.dx); if (r.width > 1 && r.height > 1 && r.bottom > 0 && r.top < H && r.right > 0 && r.left < W) list.push([r.left - pad, r.top - pad, r.right + pad, r.bottom + pad, cost, owner.el]); };
     inView.forEach((type, el) => {
       if (type === 'edge') return; /* only something to sit on */
-      const hidden = el.closest('.crew__panel:not(.is-active), .process__step:not(.is-active), .quote:not(.is-active)');
+      const hidden = el.closest('.crew__panel:not(.is-active), .process__step:not(.is-active), .quote:not(.is-active), .deck__card:not(.is-shown)');
       if (hidden && hidden.closest('.is-live')) return;
       owner = { el, dx: shift(el) };
       if (type === 'words') { range.selectNodeContents(el); [...range.getClientRects()].forEach((r) => add(r, 10, 6)); } else add(el.getBoundingClientRect(), type === 'solid' ? 10 : 1.2, type === 'solid' ? 4 : 0);
@@ -350,7 +350,7 @@
       const h = note.offsetHeight;
       tall = p.k; gap = p.perched ? 0.6 : 0.95;
       /* above the bird, or below it when that would cover the scene's own words or leave the screen */
-      const w = note.offsetWidth, texts = [...scene.querySelectorAll('h2,.draw__text p,.is-active h3,.is-active p')].map((el) => el.getBoundingClientRect());
+      const w = note.offsetWidth, texts = [...scene.querySelectorAll('h2,.draw__text p,.is-active h3,.is-active p,.deck__say h3,.deck__say p,.is-shown h3,.is-shown p')].map((el) => el.getBoundingClientRect());
       const bad = (s) => { const [l, t] = bubble(s, p.x, p.y, w, h); return (t < 12 || t + h > H - 12 ? 1 : 0) + texts.filter((r) => l < r.right && l + w > r.left && t < r.bottom && t + h > r.top).length * 2; };
       const over = { above: bad('above'), below: bad('below') };
       side = over.below < over.above ? 'below' : 'above';
@@ -372,7 +372,7 @@
     put(clamp(p.x, -size, W + size), clamp(p.y, -size, H + size));
     if (scrolling) cross(window.scrollY >= stood, true); else { clearTimeout(timer); timer = setTimeout(settle, 60); }
   };
-  const stages = [...document.querySelectorAll('[data-draw],[data-process]')].filter((el) => el.querySelector('.scene-bird')), onStage = new Set();
+  const stages = [...document.querySelectorAll('[data-draw],[data-process],[data-deck]')].filter((el) => el.querySelector('.scene-bird')), onStage = new Set();
   const middle = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
     if (isIntersecting) onStage.add(target); else onStage.delete(target);
     if (!alive || host) return;

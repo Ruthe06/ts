@@ -26,7 +26,7 @@
     }
   };
   document.addEventListener('click', (e) => {
-    if (!e.detail || e.target.closest('a,button,input,select,textarea,label,summary,[data-ring],.guide,.chat')) return;
+    if (!e.detail || e.target.closest('a,button,input,select,textarea,label,summary,[data-parade],.deck__card,.guide,.chat')) return;
     TownSparrow.feathers(e.clientX, e.clientY);
   });
 
